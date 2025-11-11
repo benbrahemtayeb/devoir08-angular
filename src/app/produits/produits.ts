@@ -4,6 +4,8 @@ import { Produit } from '../model/produit.model';
 import { produit } from '../services/produit';
 import { RouterLink } from '@angular/router';
 
+
+
 @Component({
   selector: 'app-produits',
   standalone: true,
@@ -16,12 +18,24 @@ export class Produits implements OnInit{
     //this.produits=[];
   }
   ngOnInit(): void {
-    this.produits=this.produitService.listeProduit();
+    this.chargerProduits();
+    this.produitService.listeProduit().subscribe(prods => {
+      console.log(prods);
+      this.produits = prods;
+      });      
   }
-  supprimerProduit(prod: Produit){
-    //console.log(prod);
-    let conf=confirm("Etes-vous sur?");
-    if(conf)
-      this.produitService.supprimerProduit(prod);
+  chargerProduits(){
+    this.produitService.listeProduit().subscribe(prods => {
+    console.log(prods);
+    this.produits = prods;
+    });
   }
+  supprimerProduit(p: Produit){
+  let conf = confirm("Etes-vous sûr ?");
+  if (conf)
+    this.produitService.supprimerProduit(p.idProduit!).subscribe(() => {
+    console.log("produit supprimé");
+    this.chargerProduits();
+  });
+} 
 }
